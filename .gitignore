@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+release/
+latest/
+apps/desktop/app-dist/
+*.log

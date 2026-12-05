@@ -1,0 +1,25 @@
+{
+  "name": "salihgames",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SalihGames (StreamPlay) — Modular Interactive Streamer Gaming Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:desktop": "concurrently -n SERVER,WEB,ELECTRON -c cyan,magenta,yellow \"npm run dev:server\" \"npm run dev:web\" \"wait-on http://127.0.0.1:5173 http://127.0.0.1:3847/api/health && npm run dev -w @salihgames/desktop\"",
+    "dev:server": "npm run dev -w @salihgames/server",
+    "dev:web": "npm run dev -w @salihgames/web",
+    "build": "npm run build -w @salihgames/shared && npm run build -w @salihgames/game-engine && npm run build -w @salihgames/integrations && npm run build -w @salihgames/server && npm run build -w @salihgames/web && npm run build -w @salihgames/desktop",
+    "build:exe": "npm run build && npm run package:exe -w @salihgames/desktop",
+    "start:desktop": "npm run build && npm run start -w @salihgames/desktop",
+    "typecheck": "npm run typecheck -w @salihgames/shared && npm run typecheck -w @salihgames/game-engine && npm run typecheck -w @salihgames/integrations && npm run typecheck -w @salihgames/server && npm run typecheck -w @salihgames/web && npm run typecheck -w @salihgames/desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "wait-on": "^8.0.3"
+  }
+}
